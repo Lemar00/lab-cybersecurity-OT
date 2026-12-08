@@ -1,31 +1,56 @@
-.env
+# Environnement Python
 __pycache__/
-*.pyc
-*.pcap
-*.pcapng
-*.log
-*.db
-*.sqlite
-site/
-.fmu-build/
-plant/fmu/*.fmu
-evidence/*
-!evidence/README.md
-!evidence/aggregate_runs.py
-!evidence/build_acceptance_dossier.py
-!evidence/acceptance-dossier-contract.json
-.DS_Store
-# Environment-specific OPC UA bindings are generated from live discovery.
-historian/generated/*.conf
-!historian/generated/.gitkeep
-.pytest_cache/
+*.py[cod]
+*.pyo
+*.pyd
 .venv/
 venv/
-backups/
-*.bundle
-# FUXA writes runtime state into bind-mounted directories. Commissioned exports
-# belong under evidence/; mutable application state must never enter Git.
-fuxa/appdata/
-fuxa/db/
-fuxa/logs/
-fuxa/images/
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Variables locales
+.env
+.env.*
+!.env.example
+
+# Logs, captures et données
+*.log
+*.pcap
+*.pcapng
+zeek-logs/
+openplc-data/
+mosquitto-data/
+mosquitto-log/
+
+# Docker
+*.pid
+*.sock
+volumes/
+docker-data/
+
+# Éditeurs
+.vscode/
+.idea/
+*.code-workspace
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Sauvegardes temporaires
+*.bak
+*.tmp
+*.swp
+*~
+
+# Sorties Python
+build/
+dist/
+*.egg-info/
+htmlcov/
+coverage.xml
+.coverage

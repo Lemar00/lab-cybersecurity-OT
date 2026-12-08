@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131f">
+  <title>Usine OT · Supervision</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Accueil supervision">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><b>ATELIER</b><small>SUPERVISION OT</small></span>
+      </a>
+      <div class="top-meta"><span class="live-dot"></span><span>LAB PÉDAGOGIQUE</span><span class="meta-divider"></span><span id="clock">--:--:--</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">SYSTÈME DE CONTRÔLE · USINE M2</p>
+          <h1>Vue d’ensemble <span>de l’usine</span></h1>
+          <p class="subtitle">État du procédé, communications et événements réseau en un seul poste.</p>
+        </div>
+        <div class="refresh-state"><span class="refresh-ring"></span><span>ACTUALISATION AUTOMATIQUE · 2 S</span><small id="updated">En attente des données</small></div>
+      </section>
+
+      <section class="service-grid" aria-label="État des services">
+        <article class="service-card" data-service="openplc"><div class="service-icon plc-icon">PLC</div><div class="service-info"><div class="service-heading"><h2>OpenPLC</h2><span class="state-pill"><i></i><b>—</b></span></div><p>Automate & registres Modbus</p><small>172.20.0.10 · TCP 502 / HTTP 8080</small></div></article>
+        <article class="service-card" data-service="opcua"><div class="service-icon ua-icon">UA</div><div class="service-info"><div class="service-heading"><h2>OPC UA</h2><span class="state-pill"><i></i><b>—</b></span></div><p>Passerelle de supervision</p><small>172.20.0.20 · TCP 4840</small></div></article>
+        <article class="service-card" data-service="mqtt"><div class="service-icon mqtt-icon">MQ</div><div class="service-info"><div class="service-heading"><h2>Mosquitto</h2><span class="state-pill"><i></i><b>—</b></span></div><p>Bus de messages MQTT</p><small>172.20.0.30 · TCP 1883</small></div></article>
+        <article class="service-card" data-service="zeek"><div class="service-icon zeek-icon">ZK</div><div class="service-info"><div class="service-heading"><h2>Zeek</h2><span class="state-pill"><i></i><b>—</b></span></div><p>Analyse réseau & journaux</p><small>172.20.0.40 · écoute eth0</small></div></article>
+        <article class="service-card" data-service="hmi"><div class="service-icon hmi-icon">UI</div><div class="service-info"><div class="service-heading"><h2>HMI / SCADA</h2><span class="state-pill"><i></i><b>—</b></span></div><p>Supervision & logs</p><small>172.20.0.50 · HTTP 8090</small></div></article>
+      </section>
+
+      <section class="process-layout">
+        <article class="panel process-panel">
+          <div class="panel-head"><div><p class="eyebrow">PROCÉDÉ · EAU</p><h2>Cuve de stockage</h2></div><span class="tag-chip">TAG <b>tank_level</b></span></div>
+          <div class="process-body">
+            <div class="tank-wrap">
+              <div class="tank-scale"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+              <div class="tank" role="img" aria-label="Niveau d’eau de la cuve">
+                <div class="tank-top"></div><div class="water" id="water"><div class="wave wave-one"></div><div class="wave wave-two"></div></div>
+                <div class="tank-glass"></div><div class="tank-tick tick-75"></div><div class="tank-tick tick-50"></div><div class="tank-tick tick-25"></div>
+                <div class="tank-label"><strong id="tank-level">--</strong><span>%</span></div>
+              </div>
+              <div class="tank-foot"><span>RÉSERVOIR R-01</span><span id="level-state" class="level-state">--</span></div>
+            </div>
+            <div class="process-stats">
+              <div class="metric"><div class="metric-label"><span class="metric-dot blue"></span>Niveau réservoir</div><div class="metric-value"><strong id="level-metric">--</strong><span>%</span></div><small>Lecture Modbus · registre 40001</small></div>
+              <div class="metric"><div class="metric-label"><span class="metric-dot cyan"></span>Débit de sortie</div><div class="metric-value"><strong id="flow-rate">--</strong><span>unités</span></div><small>Lecture Modbus · registre 40002</small></div>
+              <div class="metric pump-metric"><div class="metric-label"><span class="metric-dot" id="pump-dot"></span>Pompe P-01</div><div class="pump-state-row"><div><strong id="pump-label">—</strong><small id="pump-detail">État du moteur simulé</small></div><button id="pump-toggle" class="pump-button" type="button" disabled><span></span> Démarrer</button></div><small class="control-note">Commande pédagogique · API locale</small></div>
+              <div class="source-status"><span class="source-icon">↗</span><div><b id="source-label">Source OPC UA</b><small id="source-detail">En attente de la passerelle</small></div><span id="source-pill" class="mini-pill">—</span></div>
+            </div>
+          </div>
+          <div class="process-foot"><span><i class="legend-blue"></i>Eau / niveau mesuré</span><span><i class="legend-green"></i>Service actif</span><span><i class="legend-red"></i>Service arrêté ou inaccessible</span></div>
+        </article>
+
+        <article class="panel comms-panel">
+          <div class="panel-head"><div><p class="eyebrow">FLUX DE DONNÉES</p><h2>Chaîne de communication</h2></div><span class="cycle-chip"><span></span> EN DIRECT</span></div>
+          <div class="flow-diagram">
+            <div class="flow-node"><span class="node-icon">PLC</span><b>OpenPLC</b><small>Modbus TCP</small></div>
+            <div class="flow-link"><span class="flow-pulse"></span><i></i><small>502</small></div>
+            <div class="flow-node"><span class="node-icon ua-node">UA</span><b>OPC UA</b><small>TCP 4840</small></div>
+            <div class="flow-link mqtt-link"><span class="flow-pulse"></span><i></i><small>MQTT</small></div>
+            <div class="flow-node"><span class="node-icon mqtt-node">MQ</span><b>Mosquitto</b><small>TCP 1883</small></div>
+            <div class="zeek-link"><span>trafic observé par</span><b><i></i> Zeek</b></div>
+          </div>
+          <div class="topic-list"><div><span class="topic-bullet"></span><code>usine/tank_level</code><span class="topic-value" id="topic-level">—</span></div><div><span class="topic-bullet"></span><code>usine/flow_rate</code><span class="topic-value" id="topic-flow">—</span></div><div><span class="topic-bullet"></span><code>usine/pump_state</code><span class="topic-value" id="topic-pump">—</span></div></div>
+          <div class="scope-note"><span>i</span><p>La vue représente le seul niveau de cuve simulé. Les topics affichent les valeurs source du PLC ; leur présence ne prouve pas qu’ils ont été observés par Zeek. D’autres cuves nécessitent d’abord des tags PLC.</p></div>
+        </article>
+      </section>
+
+      <section class="panel logs-panel">
+        <div class="panel-head log-head"><div><p class="eyebrow">OBSERVABILITÉ · ZEEK</p><h2>Journaux réseau</h2></div><div class="log-actions"><span id="log-count">Volume zeek-logs</span><button id="reload-logs" class="icon-button" type="button" aria-label="Actualiser les journaux">↻</button></div></div>
+        <div class="log-tabs" role="tablist"><button class="log-tab active" data-log="openplc-log" role="tab">openplc.log <span>PLC</span></button><button class="log-tab" data-log="opcua-log" role="tab">opcua.log <span>UA</span></button><button class="log-tab" data-log="mqtt-log" role="tab">mosquitto.log <span>MQTT</span></button><button class="log-tab" data-log="hmi-log" role="tab">hmi.log <span>HMI</span></button><button class="log-tab" data-log="conn" role="tab">Zeek · conn <span>TCP</span></button><button class="log-tab" data-log="modbus" role="tab">Zeek · modbus <span>OT</span></button><button class="log-tab" data-log="zeek-mqtt" role="tab">Zeek · mqtt <span>MQTT</span></button><button class="log-tab" data-log="notice" role="tab">Zeek · notice <span>ALERTES</span></button></div>
+        <div class="log-toolbar"><span id="log-file">/service-logs/openplc.log</span><span id="log-updated">—</span></div>
+        <pre class="log-output" id="log-output" aria-live="polite">Chargement des journaux…</pre>
+        <div class="log-foot"><span><i></i>Lecture seule · 250 dernières lignes</span><span>Pour les logs applicatifs : <code>docker compose logs -f SERVICE</code></span></div>
+      </section>
+    </main>
+    <footer><span>USINE M2 · LAB OT PÉDAGOGIQUE</span><span>Interface locale · 127.0.0.1:8090</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

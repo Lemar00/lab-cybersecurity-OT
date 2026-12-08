@@ -1,0 +1,16 @@
+# Surcharges locales optionnelles pour les étudiants.
+# Ce fichier est automatiquement lu par Docker Compose.
+
+services:
+  openplc:
+    environment:
+      SIMULATION_INTERVAL_SECONDS: 2
+
+  mqtt:
+    ports:
+      - "127.0.0.1:1883:1883"
+
+  zeek:
+    environment:
+      ZEEK_CAPTURE_SECONDS: 60
+      ZEEK_CAPTURE_SIZE_MB: 100

@@ -1,20 +1,44 @@
-# Contributing
+# Contribuer au laboratoire
 
-Contributions are welcome when they improve technical accuracy, reproducibility or teaching quality.
+## Objectif
 
-A contribution should include:
+Ce dépôt est adapté pour un cours de Master 2 Cybersécurité. Les contributions doivent conserver Docker Compose, quatre conteneurs maximum, aucune dépendance Cloud obligatoire et une documentation française.
 
-1. the engineering reason for the change,
-2. the implementation,
-3. verification steps,
-4. source references when describing real marine systems,
-5. an updated diagram if the architecture changes,
-6. a note describing any limitations.
-
-Before submitting:
+## Branches
 
 ```bash
-python3 tools/quality_gate.py
+git switch -c feature/nom-de-la-modification
 ```
 
-Do not add screenshots, diagrams or claims taken from vendor material without attribution and appropriate reuse rights.
+Ne pas modifier directement `main` ou `cours-m2` lors d’une contribution isolée.
+
+## Vérifications
+
+```bash
+git diff
+git status
+docker compose config
+./scripts/test.sh
+```
+
+## Python
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 -m pip install -r requirements-dev.txt
+pytest
+black --check .
+flake8 .
+mypy .
+ruff check .
+```
+
+## Sécurité
+
+Ne pas ajouter de mot de passe réel, clé privée réelle, certificat réel, secret Cloud, token ou adresse externe.
+
+Ne pas ajouter de script destiné à une attaque contre un système réel ou à une utilisation en production.
+
+## Licence
+
+Toutes les contributions sont effectuées sous la licence MIT du dépôt.
